@@ -1,0 +1,93 @@
+/* =========================================================================
+   CONFIGURAÇÃO — este é o ÚNICO arquivo que precisa ser editado
+   para colocar o site no ar com a chave paga do Gemini.
+   =========================================================================
+
+   ┌───────────────────────────────────────────────────────────────────────┐
+   │  LEIA ANTES DE PUBLICAR                                               │
+   │                                                                        │
+   │  O GitHub Pages serve apenas arquivos estáticos. Qualquer chave        │
+   │  escrita aqui fica VISÍVEL para quem abrir o código-fonte da página.   │
+   │                                                                        │
+   │  → Para testar / uso interno: use MODE "direct" e cole a chave.        │
+   │  → Para produção aberta ao público: use MODE "proxy" e mantenha a      │
+   │    chave num backend (Cloudflare Worker, Vercel Function, etc.).       │
+   │    Assim a chave nunca chega ao navegador. Veja o README.              │
+   └───────────────────────────────────────────────────────────────────────┘ */
+
+export const CONFIG = {
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     1) MODO DE CONEXÃO
+     ─────────────────────────────────────────────────────────────────────
+     "direct" → o navegador fala direto com o Google (precisa de API_KEY)
+     "proxy"  → o navegador fala com o seu backend (precisa de PROXY_URL)
+     "mock"   → não chama nada; devolve uma imagem falsa (para testar o
+                layout, o loader, o download e o compartilhamento)
+     ═══════════════════════════════════════════════════════════════════════ */
+  MODE: 'mock',
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     2) A CHAVE  ←←← COLE A CHAVE PAGA DO GEMINI AQUI
+        Depois de colar, troque MODE acima para 'direct'.
+     ═══════════════════════════════════════════════════════════════════════ */
+  API_KEY: '',
+
+  /* URL do seu backend, usada apenas quando MODE === 'proxy'.
+     O backend deve receber { prompt, images[] } e devolver { image, mimeType }. */
+  PROXY_URL: '',
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     3) MODELO E FORMATO DA IMAGEM
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Modelo de geração de imagem ("Nano Banana"). */
+  MODEL: 'gemini-3.1-flash-image',
+
+  /* Formato da API do Google:
+     "interactions"    → endpoint novo  (POST /v1beta/interactions)
+     "generateContent" → endpoint legado (POST /v1/models/<model>:generateContent)
+     Se um der erro de modelo/rota, troque para o outro. */
+  API_STYLE: 'interactions',
+
+  /* Proporção e resolução da imagem gerada. */
+  ASPECT_RATIO: '4:3',   // '1:1' | '4:3' | '3:4' | '16:9' | '9:16'
+  IMAGE_SIZE:   '1K',    // '1K' (rápido) | '2K' (mais nítido, mais lento)
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     4) LIMITES E TEMPOS
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Tempo máximo de espera pela geração, em milissegundos. */
+  TIMEOUT_MS: 90_000,
+
+  /* Uploads: tamanho máximo aceito e maior lado após a redução automática.
+     A redução acontece no navegador antes do envio — deixa a requisição
+     leve e a geração mais rápida. */
+  MAX_UPLOAD_BYTES: 12 * 1024 * 1024,   // 12 MB
+  MAX_UPLOAD_EDGE:  1400,               // px
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     5) MARCA D'ÁGUA (aplicada no navegador, sobre a imagem gerada)
+     ═══════════════════════════════════════════════════════════════════════ */
+  WATERMARK: {
+    ENABLED:  true,
+    POSITION: 'top-left',  // 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+    SIZE:     0.13,        // fração da largura da imagem
+    MARGIN:   0.035,       // fração da largura da imagem
+    OPACITY:  0.92,
+    ROUND:    true,        // recorta o logo em círculo, como no layout
+  },
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     6) EXPORTAÇÃO E COMPARTILHAMENTO
+     ═══════════════════════════════════════════════════════════════════════ */
+  EXPORT: {
+    MIME:    'image/jpeg',
+    QUALITY: 0.92,
+  },
+
+  /* Texto que acompanha o compartilhamento. {watch}, {ref} e {wrist}
+     são trocados pelos dados preenchidos no formulário. */
+  SHARE_TEXT: 'Prova de punho — {watch} ({ref}) em um punho de {wrist} cm. Estimativa visual em escala real.',
+};

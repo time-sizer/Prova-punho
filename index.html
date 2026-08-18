@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prova de Punho — Estimativa visual em escala real</title>
+<meta name="description" content="Informe a medida do punho e as dimensões do relógio e veja, em escala real, como ele assenta no seu pulso.">
+<meta name="theme-color" content="#04121e">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prova de Punho — Estimativa visual em escala real">
+<meta property="og:description" content="Veja como o relógio assenta no seu punho antes de comprar.">
+
+<link rel="icon" href="assets/images/logos/watches-in-sampa.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/images/logos/watches-in-sampa.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap">
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- ───────────────────────── ícones (sprite inline) ───────────────────────── -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 21h18M5 21V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v17M14 9h4a1 1 0 0 1 1 1v11"/>
+    <path d="M8 7h2M8 11h2M8 15h2M17 13h.01M17 17h.01"/>
+  </symbol>
+  <symbol id="i-wrist" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="9" width="18" height="9" rx="4.5"/>
+    <path d="M7 9V7.5A2.5 2.5 0 0 1 9.5 5h5A2.5 2.5 0 0 1 17 7.5V9"/>
+    <path d="M8.5 13.5h7"/>
+  </symbol>
+  <symbol id="i-watch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="5.5"/>
+    <path d="M12 9.6V12l1.7 1.1"/>
+    <path d="M9.2 6.9 9.6 3h4.8l.4 3.9M9.2 17.1l.4 3.9h4.8l.4-3.9"/>
+  </symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12h14M13 6l6 6-6 6"/>
+  </symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    <path d="M12 15V4M8 8l4-4 4 4"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    <path d="M12 4v11M8 11l4 4 4-4"/>
+  </symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/>
+    <path d="m8.3 10.8 7.4-4.3M8.3 13.2l7.4 4.3"/>
+  </symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2.1 22l5.36-1.4a9.8 9.8 0 0 0 4.58 1.16h.01c5.43 0 9.84-4.4 9.84-9.84S17.47 2 12.04 2Zm0 17.98h-.01a8.2 8.2 0 0 1-4.16-1.14l-.3-.18-3.18.83.85-3.1-.2-.32a8.13 8.13 0 0 1-1.25-4.35c0-4.52 3.68-8.2 8.21-8.2 2.2 0 4.26.86 5.8 2.4a8.14 8.14 0 0 1 2.4 5.8c0 4.53-3.68 8.2-8.16 8.2Zm4.5-6.14c-.24-.13-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.28.18-.52.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.7-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.25-.84.83-.84 2.02s.86 2.34.98 2.5c.12.17 1.7 2.6 4.12 3.64.58.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.45-.6 1.65-1.17.2-.58.2-1.07.14-1.17-.06-.11-.22-.17-.46-.29Z"/>
+  </symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 8h13l-3.5-3.5M21 16H8l3.5 3.5"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/>
+  </symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4h.01"/>
+  </symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/>
+  </symbol>
+</svg>
+
+<!-- ───────────────────────── etapa 1 — empresa ───────────────────────── -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate__scroll">
+    <div class="shell shell--narrow">
+
+      <p class="eyebrow">Prova de Punho</p>
+      <span class="rule" aria-hidden="true"></span>
+
+      <h1 class="display" id="gate-title">Para começar,<br>escolha a empresa</h1>
+      <p class="lede">Selecione a empresa que será utilizada para gerar a imagem.</p>
+
+      <section class="card acc is-open" data-acc>
+        <button type="button" class="acc__head" data-acc-toggle aria-expanded="true" aria-controls="pane-company">
+          <span class="acc__icon"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg></span>
+          <span class="acc__titles">
+            <span class="acc__kicker">Empresa</span>
+            <span class="acc__title">Qual empresa você usará?</span>
+          </span>
+          <svg class="ico acc__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+
+        <div class="acc__pane" id="pane-company">
+          <div class="acc__body">
+            <fieldset class="picker">
+              <legend class="sr-only">Empresas disponíveis</legend>
+              <div id="company-list" class="picker__list"></div>
+            </fieldset>
+
+            <p class="field__err" id="company-err" role="alert" hidden>
+              <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+              Selecione uma empresa para continuar.
+            </p>
+
+            <button type="button" class="btn btn--primary btn--block" id="company-confirm">
+              Confirmar <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <p class="footnote">Estimativa visual <span aria-hidden="true">•</span> Escala real</p>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────────── etapa 2 — aplicação ───────────────────────── -->
+<div class="app" id="app" hidden>
+
+  <header class="topbar">
+    <div class="topbar__inner shell">
+      <img class="brand" id="brand-logo" src="" alt="" width="72" height="72" decoding="async">
+      <button type="button" class="iconbtn topbar__swap" id="btn-swap" title="Trocar empresa" aria-label="Trocar empresa">
+        <svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell layout">
+
+    <div class="layout__intro">
+      <p class="eyebrow">Prova de Punho</p>
+      <span class="rule" aria-hidden="true"></span>
+      <h1 class="display">Veja o relógio<br>no seu punho</h1>
+    </div>
+
+    <!-- ── coluna do formulário ── -->
+    <form class="layout__form" id="form" novalidate>
+
+      <!-- punho -->
+      <section class="card acc is-open" data-acc>
+        <button type="button" class="acc__head" data-acc-toggle aria-expanded="true" aria-controls="pane-wrist">
+          <span class="acc__icon"><svg class="ico" aria-hidden="true"><use href="#i-wrist"/></svg></span>
+          <span class="acc__titles">
+            <span class="acc__kicker">Medida do cliente</span>
+            <span class="acc__title">Punho</span>
+          </span>
+          <svg class="ico acc__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+
+        <div class="acc__pane" id="pane-wrist">
+          <div class="acc__body">
+
+            <div class="field">
+              <label class="field__label" for="wrist-size">Tamanho do punho <span class="field__hint">(circunferência)</span></label>
+              <div class="select">
+                <select id="wrist-size" name="wristSize" required aria-describedby="wrist-size-err"></select>
+                <svg class="ico select__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </div>
+              <p class="field__err" id="wrist-size-err" role="alert" hidden>
+                <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg> Escolha a medida do punho.
+              </p>
+            </div>
+
+            <div class="field">
+              <span class="field__label" id="wrist-photo-label">Foto do punho <em class="field__opt">opcional</em></span>
+              <div class="drop" data-drop="wrist">
+                <input type="file" class="drop__input" id="wrist-photo" accept="image/png,image/jpeg,image/webp" aria-labelledby="wrist-photo-label">
+                <label class="drop__face" for="wrist-photo">
+                  <svg class="ico drop__ico" aria-hidden="true"><use href="#i-upload"/></svg>
+                  <span class="drop__text"><strong>Enviar foto</strong><small>PNG ou JPG</small></span>
+                </label>
+                <figure class="drop__preview" hidden>
+                  <img alt="Prévia da foto do punho enviada" decoding="async">
+                  <figcaption class="drop__meta"><span class="drop__name"></span></figcaption>
+                  <button type="button" class="iconbtn iconbtn--sm drop__clear" aria-label="Remover foto do punho">
+                    <svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>
+                  </button>
+                </figure>
+              </div>
+              <p class="field__note">Sem foto, usamos uma imagem de referência do punho na medida escolhida.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- relógio -->
+      <section class="card acc is-open" data-acc>
+        <button type="button" class="acc__head" data-acc-toggle aria-expanded="true" aria-controls="pane-watch">
+          <span class="acc__icon"><svg class="ico" aria-hidden="true"><use href="#i-watch"/></svg></span>
+          <span class="acc__titles">
+            <span class="acc__kicker">Especificações</span>
+            <span class="acc__title">Relógio</span>
+          </span>
+          <svg class="ico acc__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+
+        <div class="acc__pane" id="pane-watch">
+          <div class="acc__body">
+
+            <div class="field">
+              <label class="field__label" for="watch-name">Nome do relógio</label>
+              <input class="input" type="text" id="watch-name" name="watchName" required
+                     placeholder="Diver 40 — exemplo" autocomplete="off" maxlength="80"
+                     aria-describedby="watch-name-err">
+              <p class="field__err" id="watch-name-err" role="alert" hidden>
+                <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg> Informe o nome do relógio.
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="watch-ref">Referência</label>
+              <input class="input" type="text" id="watch-ref" name="watchRef" required
+                     placeholder="Ref. 12345" autocomplete="off" maxlength="60"
+                     aria-describedby="watch-ref-err">
+              <p class="field__err" id="watch-ref-err" role="alert" hidden>
+                <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg> Informe a referência.
+              </p>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label class="field__label" for="watch-diameter">Diâmetro</label>
+                <div class="input-unit">
+                  <input class="input" type="number" id="watch-diameter" name="diameter"
+                         inputmode="decimal" step="0.1" min="20" max="60" placeholder="40">
+                  <span class="input-unit__suffix" aria-hidden="true">mm</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="watch-l2l">Lug to lug</label>
+                <div class="input-unit">
+                  <input class="input" type="number" id="watch-l2l" name="lugToLug"
+                         inputmode="decimal" step="0.1" min="25" max="70" placeholder="47">
+                  <span class="input-unit__suffix" aria-hidden="true">mm</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label class="field__label" for="watch-height">Altura</label>
+                <div class="input-unit">
+                  <input class="input" type="number" id="watch-height" name="height"
+                         inputmode="decimal" step="0.1" min="4" max="30" placeholder="12.5">
+                  <span class="input-unit__suffix" aria-hidden="true">mm</span>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="watch-lugwidth">Terminal da pulseira</label>
+                <div class="select">
+                  <select id="watch-lugwidth" name="lugWidth"></select>
+                  <svg class="ico select__chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label" id="watch-photo-label">Foto do relógio <em class="field__opt">opcional</em></span>
+              <div class="drop" data-drop="watch">
+                <input type="file" class="drop__input" id="watch-photo" accept="image/png,image/jpeg,image/webp" aria-labelledby="watch-photo-label">
+                <label class="drop__face" for="watch-photo">
+                  <svg class="ico drop__ico" aria-hidden="true"><use href="#i-upload"/></svg>
+                  <span class="drop__text"><strong>Enviar foto</strong><small>PNG ou JPG</small></span>
+                </label>
+                <figure class="drop__preview" hidden>
+                  <img alt="Prévia da foto do relógio enviada" decoding="async">
+                  <figcaption class="drop__meta"><span class="drop__name"></span></figcaption>
+                  <button type="button" class="iconbtn iconbtn--sm drop__clear" aria-label="Remover foto do relógio">
+                    <svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>
+                  </button>
+                </figure>
+              </div>
+              <p class="field__note">Com a foto, reproduzimos o modelo exato. Sem ela, usamos as medidas informadas.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <button type="submit" class="btn btn--primary btn--block" id="btn-generate">
+        Gerar prévia <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </button>
+
+    </form>
+
+    <!-- ── coluna do resultado ── -->
+    <section class="layout__result" id="result" aria-live="polite" aria-busy="false">
+
+      <!-- vazio -->
+      <div class="panel result__empty" id="result-empty">
+        <span class="result__glyph" aria-hidden="true"><svg class="ico"><use href="#i-watch"/></svg></span>
+        <p class="result__emptyTitle">A prévia aparece aqui</p>
+        <p class="result__emptyText">Preencha as medidas e toque em <strong>Gerar prévia</strong>.</p>
+      </div>
+
+      <!-- carregando -->
+      <div class="panel result__loading" id="result-loading" hidden>
+        <div class="loader" aria-hidden="true">
+          <div class="loader__dial">
+            <span class="loader__ring"></span>
+            <span class="loader__ring loader__ring--2"></span>
+            <span class="loader__hand"></span>
+            <span class="loader__pin"></span>
+          </div>
+        </div>
+        <p class="loader__status" id="loader-status">Preparando a montagem…</p>
+        <div class="loader__bar"><span id="loader-bar-fill"></span></div>
+        <p class="loader__hint">Isso costuma levar de 10 a 30 segundos.</p>
+      </div>
+
+      <!-- erro -->
+      <div class="panel result__error" id="result-error" hidden>
+        <span class="result__glyph result__glyph--err" aria-hidden="true"><svg class="ico"><use href="#i-alert"/></svg></span>
+        <p class="result__emptyTitle">Não foi possível gerar</p>
+        <p class="result__emptyText" id="error-text"></p>
+        <button type="button" class="btn btn--ghost" id="btn-retry">
+          <svg class="ico" aria-hidden="true"><use href="#i-retry"/></svg> Tentar de novo
+        </button>
+      </div>
+
+      <!-- pronto -->
+      <figure class="panel result__done" id="result-done" hidden>
+        <div class="shot">
+          <img id="result-img" alt="Prévia do relógio no punho, gerada em escala real" decoding="async">
+        </div>
+        <figcaption class="shot__caption" id="result-caption"></figcaption>
+        <div class="actions">
+          <button type="button" class="btn btn--primary actions__share" id="btn-share">
+            <svg class="ico" aria-hidden="true"><use href="#i-share"/></svg> Compartilhar
+          </button>
+          <button type="button" class="iconbtn iconbtn--lg" id="btn-download" title="Baixar imagem" aria-label="Baixar imagem">
+            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>
+          </button>
+        </div>
+        <div class="actions actions--sub">
+          <button type="button" class="btn btn--wa" id="btn-whatsapp">
+            <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg> Enviar no WhatsApp
+          </button>
+        </div>
+      </figure>
+
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="footnote">Estimativa visual <span aria-hidden="true">•</span> Escala real</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
