@@ -25,23 +25,36 @@ export const CONFIG = {
      "mock"   → não chama nada; devolve uma imagem falsa (para testar o
                 layout, o loader, o download e o compartilhamento)
      ═══════════════════════════════════════════════════════════════════════ */
-  MODE: 'mock',
+  MODE: 'proxy',
 
   /* ═══════════════════════════════════════════════════════════════════════
-     2) A CHAVE  ←←← COLE A CHAVE PAGA DO GEMINI AQUI
-        Depois de colar, troque MODE acima para 'direct'.
+     2) A CHAVE
+
+     ESTE PROJETO ESTÁ EM MODO PROXY: a chave do Gemini vive como segredo
+     dentro do Cloudflare Worker e NÃO deve ser escrita aqui. Deixe vazio.
+
+     (API_KEY só é usado quando MODE === 'direct'.)
      ═══════════════════════════════════════════════════════════════════════ */
   API_KEY: '',
 
-  /* URL do seu backend, usada apenas quando MODE === 'proxy'.
-     O backend deve receber { prompt, images[] } e devolver { image, mimeType }. */
-  PROXY_URL: '',
+  /* Endereço do Worker que guarda a chave.
+     Código do Worker: worker/gemini-proxy.js
+     Ele recebe { prompt, images[] } e devolve { image, mimeType }. */
+  PROXY_URL: 'https://prova-de-punho.time-sizer.workers.dev',
 
   /* ═══════════════════════════════════════════════════════════════════════
      3) MODELO E FORMATO DA IMAGEM
      ═══════════════════════════════════════════════════════════════════════ */
 
-  /* Modelo de geração de imagem ("Nano Banana"). */
+  /* Modelo de geração de imagem ("Nano Banana").
+
+     ATENÇÃO: em MODE 'proxy' quem decide o modelo é o Worker, não esta linha.
+     Para trocar o modelo, edite MODELO em worker/gemini-proxy.js e faça Deploy.
+     Este valor só vale em MODE 'direct'.
+
+     Preço por imagem (plano pago — não há cota gratuita para imagem):
+       gemini-3.1-flash-image  0.5K $0,045 · 1K $0,067 · 2K $0,101
+       gemini-2.5-flash-image  $0,039  (mais barato, qualidade menor) */
   MODEL: 'gemini-3.1-flash-image',
 
   /* Formato da API do Google:

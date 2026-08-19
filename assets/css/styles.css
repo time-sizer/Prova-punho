@@ -5,6 +5,14 @@
 
 /* ───────────────────────────── tokens ───────────────────────────── */
 :root {
+  /* Avisa o navegador que este site JÁ é escuro.
+     Sem isto, o "modo escuro forçado" do Chrome Android e do Samsung Internet
+     reescurece por conta própria os elementos claros — o âmbar dos botões vira
+     vinho e o branco atrás dos logos fica cinza. A meta tag no <head> sozinha
+     não basta: é esta propriedade que os algoritmos de force-dark consultam.
+     De quebra, faz os menus nativos dos <select> abrirem escuros. */
+  color-scheme: dark;
+
   /* superfícies */
   --bg:            #04121e;
   --bg-deep:       #020b13;
@@ -425,7 +433,10 @@ button { font: inherit; color: inherit; }
 .input[type="number"] { -moz-appearance: textfield; }
 
 .select { position: relative; }
-.select select { padding-right: 46px; cursor: pointer; }
+/* A seta ocupa de -35px a -15px da borda; 40px de recuo deixa 5px de respiro
+   e devolve espaço ao texto, que é escasso quando o select divide a linha.
+   As reticências evitam corte no meio da palavra em qualquer caso extremo. */
+.select select { padding-right: 40px; cursor: pointer; text-overflow: ellipsis; }
 .select select option { background: var(--surface-2); color: var(--text); }
 
 /* enquanto a opção vazia estiver escolhida, o select se lê como

@@ -37,7 +37,7 @@ export const COMPANIES = [
 
    O select do formulário é montado a partir desta lista, então acrescentar
    uma foto nova é só: salvar o arquivo e incluir o número aqui. */
-export const WRIST_PHOTOS = [16, 16.5, 17, 17.5, 18, 18.5, 19, 20.5, 21];
+export const WRIST_PHOTOS = [16, 16.5, 17, 17.5, 18, 18.5, 19, 19.5, 20, 20.5, 21];
 
 /* A medida escolhida sempre existe na lista, mas o `reduce` mantém a busca
    pela mais próxima como rede de segurança caso alguém remova uma foto. */

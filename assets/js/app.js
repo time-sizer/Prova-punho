@@ -27,8 +27,10 @@ const state = {
 function init() {
   fillSelect($('#wrist-size'), WRIST_SIZES.map((s) => ({ value: s.value, label: s.label })), DEFAULT_WRIST);
 
-  // terminal da pulseira é opcional: começa vazio e só entra no prompt se escolhido
-  fillSelect($('#watch-lugwidth'), LUG_WIDTHS.map((n) => ({ value: n, label: `${n} mm` })), null, 'Não informado');
+  // terminal da pulseira é opcional: começa vazio e só entra no prompt se escolhido.
+  // O rótulo vazio é curto de propósito — em telas de 360 px este select divide
+  // a linha com "Altura" e um texto longo aparecia cortado no meio.
+  fillSelect($('#watch-lugwidth'), LUG_WIDTHS.map((n) => ({ value: n, label: `${n} mm` })), null, 'Opcional');
 
   renderCompanies();
   $$('[data-acc-toggle]').forEach(wireAccordion);

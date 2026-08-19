@@ -211,8 +211,29 @@ export class ConfigError extends Error {}
 function describeHttpError(status, payload) {
   const detail = payload?.error?.message || payload?.message || '';
 
+  /* O Google reclama de chave em inglês; vale traduzir. */
+  if (status === 401 || (status === 403 && /api[ _-]?key/i.test(detail))) {
+    return 'Chave do Gemini inválida, sem permissão ou sem faturamento ativo.';
+  }
+
+  if (status === 429) {
+    /* O Gemini devolve 429 tanto para "espere um pouco" quanto para
+       "esta chave é do plano gratuito, cujo limite para imagem é zero".
+       O segundo caso nunca passa esperando — precisa de faturamento. */
+    if (/free[_ -]?tier|billing|limit: ?0/i.test(detail)) {
+      return 'Esta chave está no plano gratuito, que não permite gerar imagens. '
+           + 'Ative o faturamento no projeto dono da chave, em aistudio.google.com/apikey.';
+    }
+    return 'Limite de uso atingido no momento. Aguarde alguns instantes e tente de novo.';
+  }
+
+  /* Fora esses casos, no modo proxy a mensagem vem do nosso próprio Worker —
+     já em português e mais precisa que qualquer palpite pelo código HTTP
+     (ex.: "Origem não autorizada", "segredo não configurado"). */
+  if (CONFIG.MODE === 'proxy' && detail) return detail;
+
   if (status === 400) return `O serviço recusou o pedido. ${detail || 'Confira o modelo e o formato da API em config.js.'}`;
-  if (status === 401 || status === 403) return 'Chave do Gemini inválida, sem permissão ou sem faturamento ativo.';
+  if (status === 403) return 'Chave do Gemini inválida, sem permissão ou sem faturamento ativo.';
   if (status === 404) return `Modelo "${CONFIG.MODEL}" não encontrado nesta rota. Ajuste MODEL ou API_STYLE em config.js.`;
   if (status === 429) return 'Limite de uso atingido no momento. Aguarde alguns instantes e tente de novo.';
   if (status >= 500) return 'O serviço de imagem está instável agora. Tente de novo em instantes.';
